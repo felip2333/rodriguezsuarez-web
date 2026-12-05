@@ -1404,7 +1404,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const a=e.target.closest('a[href*="wa.me"],a[href*="calendly.com"]');if(!a)return;
     const wa=a.href.includes('wa.me');
     if(wa&&fromGoogle()){
-      try{const u=new URL(a.href);const t=u.searchParams.get('text')||'Hola, quiero información.';if(!t.includes('encontré en Google')){u.searchParams.set('text',t+'\n\n(Los encontré en Google)');a.href=u.toString();}}catch(err){}
+      try{const u=new URL(a.href);const t=u.searchParams.get('text')||'Hola, quiero información.';if(!t.includes('encontré en Google')){a.href=u.origin+u.pathname+'?text='+encodeURIComponent(t+'\n\n(Los encontré en Google)');}}catch(err){}
     }
     if(!window.gtag)return;
     const where=a.dataset.cta||(a.closest('[id]')||{}).id||'otro';

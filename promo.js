@@ -69,7 +69,8 @@ html.rp-open .sofia-launch,html.rp-open .sofia-nudge{visibility:hidden}\
 .rp-sofia{background:linear-gradient(180deg,var(--p-gold3),var(--p-gold) 45%,var(--p-gold2));color:#1A1205;box-shadow:0 8px 24px -8px rgba(251,191,36,.7)}\
 .rp-sofia::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:rpSweep 2.8s ease-in-out infinite 1s}\
 @keyframes rpSweep{0%{left:-40%}55%,100%{left:130%}}\
-.rp-wa{background:#25D366;color:#fff}\
+.rp-ask{background:rgba(255,255,255,.1);color:var(--p-ink);border:1px solid rgba(255,255,255,.22)!important}\
+.rp-ask:hover{background:rgba(255,255,255,.18)}\
 .rp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\
 .rp-fine{margin:.8rem 1.4rem 0!important;font-size:.68rem!important;line-height:1.45!important;color:#8FA399!important;text-align:center}\
 @media (max-width:640px){\
@@ -117,21 +118,23 @@ html.rp-open .sofia-launch,html.rp-open .sofia-nudge{visibility:hidden}\
           '<h2 id="rp-title"><span class="rp-sr">' + kicker + ': 100% de descuento </span>en la preparación de tu <em>permiso de trabajo</em></h2>' +
           '<p>Al contratar tu caso de <b>asilo</b> o de <b>petición familiar con ajuste de estatus</b>. Te preparamos el I-765 sin cobrar nuestro servicio.</p>' +
         '</div>' +
+        // El botón grande (dorado) abre WhatsApp: es el canal donde cerramos clientes.
+        // Sofía queda como segunda opción para quien prefiere preguntar antes.
         '<div class="rp-btns">' +
-          '<button class="rp-btn rp-sofia" type="button">' + ICON.chat + 'Quiero el descuento</button>' +
-          '<a class="rp-btn rp-wa" href="' + WA + '" target="_blank" rel="noopener" data-cta="promo">' + ICON.wa + 'WhatsApp</a>' +
+          '<a class="rp-btn rp-sofia" href="' + WA + '" target="_blank" rel="noopener" data-cta="promo">' + ICON.wa + 'Quiero el descuento</a>' +
+          '<button class="rp-btn rp-ask" type="button">' + ICON.chat + 'Preguntar a Sofía</button>' +
         '</div>' +
         '<p class="rp-fine">Solo clientes nuevos, casos contratados hasta el 31/12/2026, cuando califiques para pedir el permiso (en asilo, desde los 150 días). Tarifas de USCIS aparte; el permiso lo decide USCIS.</p>' +
       '</section>';
     document.body.appendChild(root);
     root.querySelector('.rp-x').addEventListener('click', function () { dismiss('cerrar'); });
     root.querySelector('.rp-back').addEventListener('click', function () { dismiss('fuera'); });
-    root.querySelector('.rp-sofia').addEventListener('click', function () {
+    root.querySelector('.rp-sofia').addEventListener('click', function () { track('promo_click', { canal: 'whatsapp' }); hide(); });
+    root.querySelector('.rp-ask').addEventListener('click', function () {
       track('promo_click', { canal: 'sofia' });
       hide();
-      if (window.openSofia) window.openSofia(ASK, 'promo'); else location.href = WA;
+      if (window.openSofia) window.openSofia(ASK, 'promo'); else window.open(WA, '_blank', 'noopener');
     });
-    root.querySelector('.rp-wa').addEventListener('click', function () { track('promo_click', { canal: 'whatsapp' }); hide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && shown) dismiss('esc'); });
   }
 

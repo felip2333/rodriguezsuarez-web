@@ -11,7 +11,7 @@
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href*="wa.me"]');if(!a)return;
     if(fromGoogle()){
-      try{var u=new URL(a.href);var t=u.searchParams.get('text')||'Hola, quiero información.';if(t.indexOf('encontré en Google')<0){u.searchParams.set('text',t+'\n\n(Los encontré en Google)');a.href=u.toString();}}catch(err){}
+      try{var u=new URL(a.href);var t=u.searchParams.get('text')||'Hola, quiero información.';if(t.indexOf('encontré en Google')<0){a.href=u.origin+u.pathname+'?text='+encodeURIComponent(t+'\n\n(Los encontré en Google)');}}catch(err){}
     }
     if(window.gtag)gtag('event','click_whatsapp',{ubicacion:a.dataset.cta||'blog',pagina:location.pathname});
     // Conversión directa en Google Ads: "Clic en WhatsApp (web)" (categoría Contacto)
