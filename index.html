@@ -402,6 +402,8 @@ button.ticker{position:relative;z-index:61;display:flex;overflow:hidden;backgrou
 .svc h3{font-family:var(--f-display);font-weight:600;font-size:1.16rem;letter-spacing:-.015em;margin-top:.5rem}
 .svc p{font-size:.92rem;color:var(--ink-2);flex:1}
 .svc-more{font-size:.82rem;font-weight:600;color:var(--brand);margin-top:.2rem}
+.svc-page{position:relative;z-index:1;align-self:flex-start;font-size:.82rem;font-weight:600;color:var(--gold-ink,#8A5A00);border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.svc-page:hover{color:var(--brand)}
 .svc-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.1rem;font-size:.8rem;color:var(--ink-3)}
 .svc-legend span{display:inline-flex;align-items:center;gap:.45rem}
 .svc-legend i{width:10px;height:10px;border-radius:3px;background:var(--live-bg);border:1px solid var(--live)}
@@ -918,6 +920,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0 2rem;ba
         <div class="svc-top"><span class="svc-code">I-130</span><span class="svc-arrow"><svg><use href="#i-arrow"/></svg></span></div>
         <h3>Petición familiar</h3>
         <p>La petición para tu cónyuge, hijos, padres o hermanos, con la lista de documentos que la acompañan.</p>
+        <a class="svc-page" href="/peticion-familiar/" onclick="event.stopPropagation()">Ver la página completa →</a>
         <span class="svc-more">Ver qué incluye</span>
       </article>
       <article class="svc reveal" data-modal="seguro" tabindex="0" role="button" aria-haspopup="dialog">
@@ -1272,6 +1275,7 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0 2rem;ba
     <p class="modal-desc" id="modal-desc"></p>
     <p class="modal-inc">Qué incluye</p>
     <ul class="modal-list" id="modal-list"></ul>
+    <a class="guide-link" id="modal-page" href="#" hidden style="margin:0 0 1rem">Ver la página completa de <b>petición familiar</b><span class="arrow">→</span></a>
     <div class="modal-actions">
       <a class="btn btn-wa" id="modal-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
       <a class="btn btn-line" href="https://calendly.com/isarodriguez19960206/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Agendar cita</a>
@@ -1600,7 +1604,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       title:'Petición familiar',
       desc:'Si eres ciudadano o residente, puedes pedir a ciertos familiares. Preparamos la petición I-130 y los formularios relacionados para tu cónyuge, hijos, padres o hermanos.',
       items:['Petición I-130 para tu familiar','Formulario I-485 cuando aplica','Lista de documentos de soporte','Organización de las pruebas de la relación','Instrucciones para enviarla a USCIS','Seguimiento del estado de tu caso'],
-      wa:'Hola, quiero información sobre Petición Familiar'
+      wa:'Hola, quiero información sobre Petición Familiar',
+      page:'/peticion-familiar/'
     },
     seguro:{
       title:'Seguro Social',
@@ -1648,6 +1653,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     mTitle.textContent=d.title;mDesc.textContent=d.desc;
     mList.innerHTML='';d.items.forEach(t=>{const li=document.createElement('li');li.textContent=t;mList.appendChild(li)});
     mWa.href=WA+encodeURIComponent(d.wa);
+    const mPage=document.getElementById('modal-page');mPage.hidden=!d.page;if(d.page)mPage.href=d.page;
     lastFocus=card;modal.classList.add('active');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';mClose.focus();
   };
   const closeModal=()=>{if(!modal.classList.contains('active'))return;modal.classList.remove('active');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
