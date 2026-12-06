@@ -685,22 +685,29 @@ footer a{border-bottom:1px solid var(--line-2)}
   var nav=document.getElementById('nav');
   window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>8);},{passive:true});
 
-  // Título: el campo "Familiar" se escribe solo (ancho fijo para que el texto no salte)
-  var words=['esposa','esposo','mamá','papá','hijo','hija','hermano'];
+  // Título: el campo "Familiar" se escribe solo, igual que el campo "Trámite" de la portada.
+  // El recuadro crece y se encoge con la palabra; como va en su propia línea, el resto no se mueve.
+  var WORDS=['esposa','esposo','mamá','papá','hijo','hija','hermano'];
   var typed=document.getElementById('hero-typed'),field=document.getElementById('hero-field');
-  (function fixWidth(){
-    var probe=document.createElement('span');probe.style.cssText='visibility:hidden;position:absolute;white-space:nowrap';
-    probe.textContent='hermano';typed.parentNode.appendChild(probe);
-    typed.style.minWidth=probe.offsetWidth+'px';probe.remove();
-  })();
   if(!reduce){
-    var wi=0,ci=words[0].length,del=true;
-    (function loop(){
-      var w=words[wi];
-      if(del){ci--;typed.textContent=w.slice(0,ci);if(ci===0){del=false;wi=(wi+1)%words.length;}setTimeout(loop,ci===0?260:55);}
-      else{var w2=words[wi];ci++;typed.textContent=w2.slice(0,ci);if(ci===w2.length){del=true;setTimeout(loop,1900);}else setTimeout(loop,95);}
-    })();
+    var w=0,n=WORDS[0].length,del=true;
+    var tick=function(){
+      if(del){n--;typed.textContent=WORDS[w].slice(0,n);if(n<=0){del=false;w=(w+1)%WORDS.length;}setTimeout(tick,38);}
+      else{n++;typed.textContent=WORDS[w].slice(0,n);if(n>=WORDS[w].length){del=true;setTimeout(tick,1900);}else setTimeout(tick,75);}
+    };
+    setTimeout(tick,1600);
   }
+  // Si la palabra más larga no cabe en la columna, se reduce un poco todo el título.
+  function fitTitle(){
+    var h1=field.closest('h1');h1.style.fontSize='';
+    var keep=typed.textContent,avail=h1.getBoundingClientRect().width,need=0;
+    field.style.maxWidth='none';
+    WORDS.forEach(function(x){typed.textContent=x;need=Math.max(need,field.getBoundingClientRect().width);});
+    typed.textContent=keep;field.style.maxWidth='';
+    if(need>avail)h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*avail/need*.98)+'px';
+  }
+  fitTitle();window.addEventListener('resize',fitTitle);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
 
   // Expediente: los pasos avanzan solos y vuelven a empezar
   var steps=[].slice.call(document.querySelectorAll('#steps .step')),bar=document.getElementById('bar'),
