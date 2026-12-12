@@ -23,6 +23,8 @@
 <!--
   Página de destino del anuncio de Google Ads de petición familiar (mismo estilo que la portada).
   Un solo objetivo: que la persona escriba por WhatsApp. Sin menú, sin promo emergente y sin Sofía.
+  Las tarjetas de "¿A quién quieres pedir?" primero muestran los requisitos del caso y luego el botón
+  de WhatsApp; al abrir WhatsApp sale el aviso "solo pulsa Enviar" (y un atajo si la persona vuelve sin enviar).
   La medición (click_whatsapp en GA4 + conversión "Clic en WhatsApp (web)" en Google Ads y la marca
   "(Los encontré en Google)" en el mensaje) la hace /blog/medicion.js.
 -->
@@ -251,6 +253,37 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .who p{font-size:.92rem;color:var(--ink-2);flex:1}
 .who-cta{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:700;color:#128C4A}
 .who-cta svg{width:16px;height:16px}
+/* Las tarjetas son botones: abren la información de su caso */
+button.who{font:inherit;color:inherit;text-align:left;border:0;border-radius:0;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent}
+.who-cta{color:var(--brand)}
+.who-cta::after{content:"→";margin-left:.1rem;transition:transform .25s var(--ease)}
+.who:hover .who-cta::after{transform:translateX(3px)}
+.who:hover .who-arrow{transform:none}
+.who[aria-expanded="true"]{background:var(--surface-2)}
+.who[aria-expanded="true"]::before{transform:scaleY(1)}
+.who[aria-expanded="true"] .who-arrow{background:var(--brand);border-color:var(--brand);color:var(--paper);transform:rotate(180deg)}
+.who[aria-expanded="true"] .who-cta::after{content:"↓"}
+/* Panel con la información del caso elegido: ocupa toda la fila, justo debajo de la tarjeta */
+.who-panel{grid-column:1/-1;background:var(--surface);padding:1.5rem clamp(1.1rem,3vw,2rem) 1.4rem;border-top:3px solid var(--wa);animation:panelIn .35s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(-6px)}}
+.wp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.wp-head h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
+.wp-close{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-size:1.3rem;line-height:1;cursor:pointer}
+.wp-close:hover{border-color:var(--live);color:var(--brand)}
+.wp-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2.2rem}
+.wp-cols h4{font-family:var(--f-mono);font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 .35rem}
+.wp-cols p{font-size:.94rem;color:var(--ink-2);margin-bottom:1rem}
+.wp-cols ul{list-style:none;display:grid;gap:.45rem;margin-bottom:.9rem}
+.wp-cols li{position:relative;padding-left:1.4rem;font-size:.94rem;color:var(--ink-2)}
+.wp-cols li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--live-bg);box-shadow:inset 0 0 0 3.5px var(--live)}
+.wp-forms{font-family:var(--f-mono);font-size:.76rem!important;color:var(--brand)!important}
+.wp-promo{font-size:.88rem;font-weight:600;color:var(--gold-ink);background:var(--gold-bg);border-radius:10px;padding:.6rem .85rem;margin:.2rem 0 1rem}
+.wp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.wp-hint{font-size:.84rem;color:var(--ink-3)}
+.wp-hint b{color:var(--ink)}
+.wp-foot{margin-top:1rem;font-size:.86rem;color:var(--ink-3)}
+.wp-foot a{color:var(--brand);font-weight:600;border-bottom:1.5px solid var(--live)}
+@media(max-width:700px){.wp-cols{grid-template-columns:1fr;gap:0}.wp-cta .btn{flex:1 1 100%}}
 .who-other{margin-top:1.1rem;font-size:.92rem;color:var(--ink-2)}
 .who-other a{color:var(--brand);font-weight:600;border-bottom:1.5px solid var(--live)}
 @media(max-width:960px){.who-grid{grid-template-columns:1fr 1fr}}
@@ -374,10 +407,30 @@ footer a{border-bottom:1px solid var(--line-2)}
   .wa-bar .btn{width:100%;font-size:1rem;padding:.9rem 1rem}
 }
 
-.cookie{display:none;position:fixed;left:1rem;right:1rem;bottom:5.5rem;z-index:70;max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:.9rem 1.1rem;align-items:center;gap:1rem;flex-wrap:wrap}
-.cookie p{font-size:.8rem;color:var(--ink-2);flex:1;min-width:200px;line-height:1.5}
+/* Aviso de cookies: franja fina abajo (antes era una tarjeta que tapaba el título en el celular) */
+.cookie{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line-2);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:.5rem clamp(.8rem,3vw,1.5rem) calc(.5rem + env(safe-area-inset-bottom));align-items:center;justify-content:center;gap:.8rem}
+.cookie p{font-size:.74rem;color:var(--ink-3);line-height:1.4;max-width:60ch}
 .cookie a{text-decoration:underline}
-.cookie button{flex-shrink:0;border:0;border-radius:9px;background:var(--brand);color:var(--paper);font:inherit;font-weight:600;font-size:.82rem;padding:.55rem 1.1rem;cursor:pointer}
+.cookie button{flex-shrink:0;border:0;border-radius:8px;background:var(--brand);color:var(--paper);font:inherit;font-weight:600;font-size:.78rem;padding:.42rem .9rem;cursor:pointer}
+
+/* Aviso al abrir WhatsApp: "solo pulsa Enviar", y al volver sin haber escrito, un atajo para retomarlo */
+.wa-note{position:fixed;z-index:80;left:50%;top:.75rem;width:min(440px,calc(100% - 1.5rem));transform:translate(-50%,-140%);transition:transform .4s var(--ease);background:var(--ink);color:var(--paper);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);padding:.85rem 2.6rem .85rem 1rem;display:flex;gap:.75rem;align-items:flex-start}
+.wa-note.on{transform:translate(-50%,0)}
+.wa-note .wn-ico{width:30px;height:30px;border-radius:50%;background:var(--wa);color:var(--wa-ink);display:grid;place-items:center;flex-shrink:0}
+.wa-note .wn-ico svg{width:17px;height:17px}
+.wa-note b{display:block;font-size:.94rem;line-height:1.3}
+.wa-note span{display:block;font-size:.82rem;opacity:.8;line-height:1.4;margin-top:.15rem}
+.wa-note .wn-btn{display:none;margin-top:.55rem;font-size:.84rem;padding:.55rem .9rem;box-shadow:none}
+.wa-note.back .wn-btn{display:inline-flex}
+.wa-note .wn-x{position:absolute;top:.45rem;right:.5rem;width:30px;height:30px;border:0;background:transparent;color:inherit;opacity:.7;font-size:1.25rem;cursor:pointer}
+
+/* Debajo de las preguntas: otra duda → WhatsApp, o leer la guía */
+.faq-more{max-width:780px;margin-top:1.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--paper);border:1px dashed var(--line-2);border-radius:var(--r);padding:1rem 1.2rem}
+.faq-more p{color:var(--ink-2);font-size:.95rem;flex:1 1 260px}
+.faq-more p b{color:var(--ink)}
+.faq-btns{display:flex;flex-wrap:wrap;gap:.55rem}
+/* Partes que la gente toca aunque no sean botones: ahora llevan a su sección */
+.ticker,.hero-visual .case{cursor:pointer}
 
 /* ============ RESPONSIVE HERO ============ */
 @media(max-width:920px){
@@ -419,7 +472,8 @@ footer a{border-bottom:1px solid var(--line-2)}
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.252-.149-2.868.852.852-2.868-.175-.277A7.98 7.98 0 014 12a8 8 0 1116 0 8 8 0 01-8 8z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-ticks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 13l4 4L15 7M10 15l2 2 9-10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-ticks"viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 13l4 4L15 7M10 15l2 2 9-10"/></symbol>
 </svg>
 
 <!-- Cinta de la promo (se quita sola el 1 de enero) -->
@@ -448,7 +502,7 @@ footer a{border-bottom:1px solid var(--line-2)}
         <a class="btn btn-wa big shine" id="hero-wa" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20un%20familiar%20(petici%C3%B3n%20familiar).%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-hero"><svg><use href="#i-wa"/></svg>Consulta gratis por WhatsApp</a>
         <a class="btn btn-line" href="#a-quien">¿A quién quieres pedir?</a>
       </div>
-      <p class="cta-note h-in" style="--d:.36s">Te respondemos en español · Sin compromiso</p>
+      <p class="cta-note h-in" style="--d:.36s">Te respondemos en menos de 30 minutos · En español · Sin compromiso</p>
       <ul class="checks h-in" style="--d:.42s">
         <li><svg><use href="#i-check"/></svg>Consulta gratis</li>
         <li><svg><use href="#i-check"/></svg>Pagos en cuotas</li>
@@ -515,25 +569,86 @@ footer a{border-bottom:1px solid var(--line-2)}
   <div class="wrap">
     <div class="sec-head">
       <div class="reveal"><div class="kicker">Empieza aquí</div><h2>¿A quién quieres pedir?</h2></div>
-      <p class="reveal" style="--d:.1s">Toca tu caso y se abre WhatsApp con el mensaje ya escrito. Te decimos qué formularios aplican y qué documentos necesitas.</p>
+      <p class="reveal" style="--d:.1s">Toca tu caso y te mostramos quién puede pedir, cuánto se espera y qué documentos necesitas. Cuando quieras, nos escribes por WhatsApp.</p>
     </div>
-    <div class="who-grid">
-      <a class="who reveal" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20esposo%2Fa.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-esposo">
-        <div class="who-top"><span class="who-code">I-130 + I-130A</span><span class="who-arrow"><svg><use href="#i-arrow"/></svg></span></div>
-        <h3>A mi esposo o esposa</h3><p>Residencia por matrimonio, con las pruebas de que el matrimonio es real.</p><span class="who-cta"><svg><use href="#i-wa"/></svg>Consultar</span>
-      </a>
-      <a class="who reveal" style="--d:.08s" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20pap%C3%A1%20o%20mam%C3%A1.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-padres">
-        <div class="who-top"><span class="who-code">I-130</span><span class="who-arrow"><svg><use href="#i-arrow"/></svg></span></div>
-        <h3>A mi papá o mamá</h3><p>Si eres ciudadano y tienes 21 años o más.</p><span class="who-cta"><svg><use href="#i-wa"/></svg>Consultar</span>
-      </a>
-      <a class="who reveal" style="--d:.16s" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20hijo%2Fa.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-hijos">
-        <div class="who-top"><span class="who-code">I-130</span><span class="who-arrow"><svg><use href="#i-arrow"/></svg></span></div>
-        <h3>A mi hijo o hija</h3><p>Menores o mayores de edad, según si eres ciudadano o residente.</p><span class="who-cta"><svg><use href="#i-wa"/></svg>Consultar</span>
-      </a>
-      <a class="who reveal" style="--d:.24s" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20hermano%2Fa.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-hermanos">
-        <div class="who-top"><span class="who-code">I-130</span><span class="who-arrow"><svg><use href="#i-arrow"/></svg></span></div>
-        <h3>A mi hermano o hermana</h3><p>Si eres ciudadano y tienes 21 años o más.</p><span class="who-cta"><svg><use href="#i-wa"/></svg>Consultar</span>
-      </a>
+    <!-- Cada tarjeta abre la información de su caso (no abre WhatsApp directamente: antes la gente
+         tocaba buscando información, se le abría WhatsApp sin esperarlo y no enviaba nada). -->
+    <div class="who-grid" id="who-grid">
+      <button type="button" class="who reveal" data-case="esposo" aria-expanded="false" aria-controls="who-panel">
+        <div class="who-top"><span class="who-code">I-130 + I-130A</span><span class="who-arrow"><svg><use href="#i-chev"/></svg></span></div>
+        <h3>A mi esposo o esposa</h3><p>Residencia por matrimonio, con las pruebas de que el matrimonio es real.</p><span class="who-cta">Ver requisitos y documentos</span>
+      </button>
+      <button type="button" class="who reveal" style="--d:.08s" data-case="padres" aria-expanded="false" aria-controls="who-panel">
+        <div class="who-top"><span class="who-code">I-130</span><span class="who-arrow"><svg><use href="#i-chev"/></svg></span></div>
+        <h3>A mi papá o mamá</h3><p>Si eres ciudadano y tienes 21 años o más.</p><span class="who-cta">Ver requisitos y documentos</span>
+      </button>
+      <button type="button" class="who reveal" style="--d:.16s" data-case="hijos" aria-expanded="false" aria-controls="who-panel">
+        <div class="who-top"><span class="who-code">I-130</span><span class="who-arrow"><svg><use href="#i-chev"/></svg></span></div>
+        <h3>A mi hijo o hija</h3><p>Menores o mayores de edad, según si eres ciudadano o residente.</p><span class="who-cta">Ver requisitos y documentos</span>
+      </button>
+      <button type="button" class="who reveal" style="--d:.24s" data-case="hermanos" aria-expanded="false" aria-controls="who-panel">
+        <div class="who-top"><span class="who-code">I-130</span><span class="who-arrow"><svg><use href="#i-chev"/></svg></span></div>
+        <h3>A mi hermano o hermana</h3><p>Si eres ciudadano y tienes 21 años o más.</p><span class="who-cta">Ver requisitos y documentos</span>
+      </button>
+
+      <div class="who-panel" id="who-panel" role="region" aria-live="polite" hidden>
+        <div class="wp-case" data-case="esposo" hidden>
+          <div class="wp-head"><h3>Pedir a tu esposo o esposa</h3><button type="button" class="wp-close" aria-label="Cerrar">×</button></div>
+          <div class="wp-cols">
+            <div><h4>Quién puede pedir</h4><p>Ciudadanos y residentes permanentes.</p>
+              <h4>Cuánto se espera</h4><p>Si eres <b>ciudadano</b>, tu esposo o esposa no espera turno: si está en EE. UU. y cumple los requisitos para ajustar, se envía todo junto (I-130 + I-485). Si eres <b>residente</b>, primero va el I-130 y el I-485 cuando su fecha esté vigente en el Boletín de Visas.</p></div>
+            <div><h4>Documentos principales</h4><ul>
+              <li>Acta de matrimonio y, si los hay, divorcios anteriores</li>
+              <li>Prueba de tu ciudadanía o residencia</li>
+              <li>Pasaporte e I-94 (o prueba de entrada) de tu cónyuge</li>
+              <li>Pruebas de que el matrimonio es real: contrato de vivienda, cuentas a nombre de los dos, fotos juntos</li></ul>
+              <p class="wp-forms">Formularios: I-130 · I-130A · I-485 · I-864 · I-693 · I-765 e I-131 si los necesita</p></div>
+          </div>
+          <p class="wp-promo promo-only">Promo: si contratas antes del 31 de diciembre, el permiso de trabajo (I-765) va sin costo de nuestro servicio.</p>
+          <div class="wp-cta"><a class="btn btn-wa" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20esposo%2Fa.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-esposo"><svg><use href="#i-wa"/></svg>Consultar mi caso por WhatsApp</a><span class="wp-hint">Se abre WhatsApp con el mensaje listo: solo pulsa <b>Enviar</b>.</span></div>
+        </div>
+        <div class="wp-case" data-case="padres" hidden>
+          <div class="wp-head"><h3>Pedir a tu papá o mamá</h3><button type="button" class="wp-close" aria-label="Cerrar">×</button></div>
+          <div class="wp-cols">
+            <div><h4>Quién puede pedir</h4><p>Solo <b>ciudadanos de 21 años o más</b>. Los residentes todavía no pueden pedir a sus padres.</p>
+              <h4>Cuánto se espera</h4><p>Los padres de un ciudadano no esperan turno: si tu papá o mamá está en EE. UU. y cumple los requisitos para ajustar, se envía todo junto (I-130 + I-485).</p></div>
+            <div><h4>Documentos principales</h4><ul>
+              <li>Tu acta de nacimiento, donde aparece tu papá o mamá</li>
+              <li>Prueba de tu ciudadanía (pasaporte o certificado)</li>
+              <li>Si pides a tu papá, a veces también el acta de matrimonio de tus padres</li>
+              <li>Pasaporte e I-94 (o prueba de entrada) de tu papá o mamá</li></ul>
+              <p class="wp-forms">Formularios: I-130 · I-485 · I-864 · I-693 · I-765 e I-131 si los necesita</p></div>
+          </div>
+          <div class="wp-cta"><a class="btn btn-wa" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20pap%C3%A1%20o%20mam%C3%A1.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-padres"><svg><use href="#i-wa"/></svg>Consultar mi caso por WhatsApp</a><span class="wp-hint">Se abre WhatsApp con el mensaje listo: solo pulsa <b>Enviar</b>.</span></div>
+        </div>
+        <div class="wp-case" data-case="hijos" hidden>
+          <div class="wp-head"><h3>Pedir a tu hijo o hija</h3><button type="button" class="wp-close" aria-label="Cerrar">×</button></div>
+          <div class="wp-cols">
+            <div><h4>Quién puede pedir</h4><p><b>Ciudadanos:</b> hijos de cualquier edad. <b>Residentes:</b> hijos solteros.</p>
+              <h4>Cuánto se espera</h4><p>Los hijos solteros menores de 21 años de un ciudadano no esperan turno. Los demás casos (mayores de 21, casados o hijos de residentes) esperan su fecha en el Boletín de Visas, que depende del país.</p></div>
+            <div><h4>Documentos principales</h4><ul>
+              <li>Acta de nacimiento de tu hijo o hija, donde apareces tú</li>
+              <li>Prueba de tu ciudadanía o residencia</li>
+              <li>Pasaporte e I-94 (o prueba de entrada) de tu hijo o hija</li></ul>
+              <p class="wp-forms">Formularios: I-130 · I-485 cuando se pueda · I-864 · I-693</p></div>
+          </div>
+          <div class="wp-cta"><a class="btn btn-wa" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20hijo%2Fa.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-hijos"><svg><use href="#i-wa"/></svg>Consultar mi caso por WhatsApp</a><span class="wp-hint">Se abre WhatsApp con el mensaje listo: solo pulsa <b>Enviar</b>.</span></div>
+        </div>
+        <div class="wp-case" data-case="hermanos" hidden>
+          <div class="wp-head"><h3>Pedir a tu hermano o hermana</h3><button type="button" class="wp-close" aria-label="Cerrar">×</button></div>
+          <div class="wp-cols">
+            <div><h4>Quién puede pedir</h4><p>Solo <b>ciudadanos de 21 años o más</b>.</p>
+              <h4>Cuánto se espera</h4><p>Es la categoría con la espera más larga: normalmente varios años, según el país. Por eso conviene enviar el I-130 cuanto antes y asegurar el turno.</p></div>
+            <div><h4>Documentos principales</h4><ul>
+              <li>Tu acta de nacimiento y la de tu hermano o hermana (deben tener al menos un padre en común)</li>
+              <li>Prueba de tu ciudadanía</li>
+              <li>Pasaporte de tu hermano o hermana</li></ul>
+              <p class="wp-forms">Formularios: I-130 (el resto, cuando llegue su turno)</p></div>
+          </div>
+          <div class="wp-cta"><a class="btn btn-wa" href="https://wa.me/17862016327?text=Hola%2C%20quiero%20pedir%20a%20mi%20hermano%2Fa.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" data-cta="pf-hermanos"><svg><use href="#i-wa"/></svg>Consultar mi caso por WhatsApp</a><span class="wp-hint">Se abre WhatsApp con el mensaje listo: solo pulsa <b>Enviar</b>.</span></div>
+        </div>
+        <p class="wp-foot">Cada caso es distinto: en la consulta gratis revisamos el tuyo. ¿Quieres leer más? <a href="/blog/peticion-familiar-ajuste-de-estatus.html" data-ev="pf_guia">Guía completa de petición familiar →</a></p>
+      </div>
     </div>
     <p class="who-other reveal">¿Otro caso? <a href="https://wa.me/17862016327?text=Hola%2C%20tengo%20una%20consulta%20sobre%20petici%C3%B3n%20familiar." target="_blank" rel="noopener" data-cta="pf-otro">Escríbenos y te orientamos</a></p>
   </div>
@@ -629,10 +744,20 @@ footer a{border-bottom:1px solid var(--line-2)}
       <div class="reveal"><div class="kicker">Preguntas frecuentes</div><h2>Lo que más nos preguntan.</h2></div>
     </div>
     <div class="faq reveal">
-      <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p>Depende de tu caso. En la consulta gratis te decimos el precio de nuestro servicio antes de que pagues nada, y lo puedes pagar en cuotas, con recibo de cada pago. Las tarifas de USCIS se pagan aparte y te decimos cuáles corresponden.</p></details>
+      <details><summary>¿Cuánto cuesta?<span class="pm" aria-hidden="true"></span></summary><p>Depende de tu caso. En la consulta gratis te decimos el precio de nuestro servicio antes de que pagues nada, y lo puedes pagar en cuotas, con recibo de cada pago. Las tarifas de USCIS se pagan aparte y te decimos cuáles corresponden (por ejemplo, el I-130 cuesta $675 en papel y el I-485 $1,440; confírmalas siempre en uscis.gov).</p></details>
+      <details><summary>¿Cuánto tarda?<span class="pm" aria-hidden="true"></span></summary><p>Depende del parentesco y de la oficina de USCIS. Los familiares inmediatos de un ciudadano (esposo o esposa, hijos solteros menores de 21 y padres) no esperan turno; los demás esperan su fecha en el Boletín de Visas, que puede tardar años. En la consulta te decimos qué esperar en tu caso.</p></details>
+      <details><summary>¿Qué pasa después de enviarlo?<span class="pm" aria-hidden="true"></span></summary><p>USCIS envía un recibo por cada formulario, después una cita de huellas y foto, y en muchos casos (sobre todo de matrimonio) una entrevista. Si se aprueba, la tarjeta de residencia llega por correo. Te acompañamos en cada paso.</p></details>
+      <details><summary>¿Mi familiar puede trabajar o viajar mientras espera?<span class="pm" aria-hidden="true"></span></summary><p>Puede trabajar si pide el permiso de trabajo (I-765) junto con el I-485 o mientras está pendiente. Para viajar fuera de EE. UU. necesita antes un permiso de viaje (I-131); salir sin él normalmente hace que se considere abandonada la solicitud.</p></details>
       <details><summary>¿Tengo que ir a alguna oficina?<span class="pm" aria-hidden="true"></span></summary><p>No. Todo se hace desde tu celular o computadora, y atendemos en los 50 estados.</p></details>
       <details><summary>¿Mi familiar puede pedir la residencia sin salir de EE. UU.?<span class="pm" aria-hidden="true"></span></summary><p>Depende sobre todo de cómo entró al país y de su historial migratorio. Lo revisamos en la consulta. Si tu caso necesita la opinión de un abogado (por ejemplo, si tu familiar entró sin visa o tuvo una orden de deportación), te lo decimos antes de preparar nada.</p></details>
       <details><summary>¿Son abogados?<span class="pm" aria-hidden="true"></span></summary><p>No. Somos un servicio de preparación de documentos: llenamos tus formularios con la información que nos das. No somos abogados ni agencia del gobierno, y no damos asesoría legal.</p></details>
+    </div>
+    <div class="faq-more reveal">
+      <p><b>¿Tu duda no está aquí?</b> Pregúntanos por WhatsApp: te respondemos en menos de 30 minutos.</p>
+      <div class="faq-btns">
+        <a class="btn btn-wa" href="https://wa.me/17862016327?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20la%20petici%C3%B3n%20familiar." target="_blank" rel="noopener" data-cta="pf-preguntas"><svg><use href="#i-wa"/></svg>Hacer mi pregunta</a>
+        <a class="btn btn-line" href="/blog/peticion-familiar-ajuste-de-estatus.html" data-ev="pf_guia">Leer la guía completa</a>
+      </div>
     </div>
   </div>
 </section>
@@ -661,8 +786,18 @@ footer a{border-bottom:1px solid var(--line-2)}
 </div>
 
 <div class="cookie" id="cookie-banner">
-  <p>Usamos cookies de Google Analytics, Google Ads y Microsoft Clarity para entender cómo usas el sitio y medir nuestros anuncios. No vendemos tu información. <a href="/privacidad.html#privacidad">Más información</a>.</p>
+  <p>Usamos cookies (Google y Microsoft Clarity) para medir la web y los anuncios. No vendemos tu información. <a href="/privacidad.html#privacidad">Más información</a></p>
   <button type="button" id="cookie-accept">Aceptar</button>
+</div>
+
+<div class="wa-note" id="wa-note" role="status" aria-live="polite">
+  <span class="wn-ico"><svg><use href="#i-wa"/></svg></span>
+  <div>
+    <b id="wn-title">Abrimos WhatsApp con tu mensaje listo</b>
+    <span id="wn-text">Solo falta pulsar <strong>Enviar ➤</strong>. Te respondemos en menos de 30 minutos.</span>
+    <a class="btn btn-wa wn-btn" id="wn-btn" href="https://wa.me/17862016327" target="_blank" rel="noopener" data-cta="pf-volver"><svg><use href="#i-wa"/></svg>Volver a WhatsApp</a>
+  </div>
+  <button type="button" class="wn-x" id="wn-x" aria-label="Cerrar">×</button>
 </div>
 
 <script>
@@ -674,6 +809,7 @@ footer a{border-bottom:1px solid var(--line-2)}
   try{today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());}catch(e){today=new Date().toISOString().slice(0,10);}
   if(today>'2026-12-31'){
     ['promo-tape','seal','promo'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove();});
+    document.querySelectorAll('.promo-only').forEach(function(x){x.remove();});
     document.querySelectorAll('.hero .puff').forEach(function(x){x.remove();});
   }else{
     var items=['Promo de fin de año','Permiso de trabajo <b>gratis</b> con tu petición familiar','Válido hasta el 31 de diciembre · solo clientes nuevos','Atendemos en los 50 estados · 100% en español'];
@@ -751,14 +887,83 @@ footer a{border-bottom:1px solid var(--line-2)}
     document.querySelectorAll('.reveal,.p-step,.stat-num,#chat').forEach(function(el){io.observe(el);});
 
     // Barra fija de WhatsApp en el celular: aparece cuando el botón principal ya no se ve.
+    // Mientras se ve la barra, el aviso de cookies se aparta para no taparla.
     var waBar=document.getElementById('wa-bar'),hero=document.getElementById('hero-wa');
-    new IntersectionObserver(function(es){waBar.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0);}).observe(hero);
+    new IntersectionObserver(function(es){
+      var on=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;
+      waBar.classList.toggle('on',on);
+      if(on&&banner.style.display==='flex')banner.style.display='none';
+    }).observe(hero);
   }else{
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('visible');});
     document.querySelectorAll('.p-step').forEach(function(el){el.classList.add('on');});
   }
 
-  // Aviso de cookies (igual que en el resto del sitio)
+  function ev(name,params){if(window.gtag)window.gtag('event',name,params||{});}
+
+  // ¿A quién quieres pedir?: cada tarjeta abre la información de su caso justo debajo de su fila.
+  var grid=document.getElementById('who-grid'),panel=document.getElementById('who-panel'),
+      cards=[].slice.call(grid.querySelectorAll('button.who')),open=null;
+  function placePanel(btn){
+    var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length||1,
+        i=cards.indexOf(btn),end=Math.min(Math.floor(i/cols)*cols+cols-1,cards.length-1);
+    cards[end].after(panel);
+  }
+  function closeCase(){
+    if(!open)return;open.setAttribute('aria-expanded','false');open=null;panel.hidden=true;
+  }
+  function openCase(btn){
+    var key=btn.dataset.case;
+    if(open===btn){closeCase();return;}
+    if(open)open.setAttribute('aria-expanded','false');
+    open=btn;btn.setAttribute('aria-expanded','true');
+    panel.querySelectorAll('.wp-case').forEach(function(c){c.hidden=c.dataset.case!==key;});
+    placePanel(btn);panel.hidden=false;
+    // En el celular, que el panel quede a la vista sin que la persona tenga que buscarlo.
+    var r=panel.getBoundingClientRect();
+    if(r.top>window.innerHeight*.75||r.top<60)panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    ev('pf_caso_abierto',{caso:key});
+  }
+  cards.forEach(function(b){b.addEventListener('click',function(){openCase(b);});});
+  panel.querySelectorAll('.wp-close').forEach(function(x){x.addEventListener('click',function(){var b=open;closeCase();if(b)b.focus();});});
+  window.addEventListener('resize',function(){if(open)placePanel(open);});
+
+  // Enlaces a la guía del blog (para quien quiere leer más antes de escribir)
+  document.querySelectorAll('[data-ev="pf_guia"]').forEach(function(a){a.addEventListener('click',function(){ev('pf_guia');});});
+
+  // Lo que la gente toca aunque no sea un botón: la cinta de formularios lleva a "Qué incluye"
+  // y el expediente de ejemplo a "Cómo funciona".
+  function goTo(id){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'});}
+  document.querySelector('.ticker').addEventListener('click',function(){goTo('incluye');});
+  document.querySelector('.hero-visual .case').addEventListener('click',function(){goTo('proceso');});
+
+  // Al abrir WhatsApp: aviso "solo pulsa Enviar". Si la persona vuelve a la página sin haberlo
+  // enviado, el aviso cambia y le deja un botón para retomar el mismo mensaje.
+  var note=document.getElementById('wa-note'),nTitle=document.getElementById('wn-title'),
+      nText=document.getElementById('wn-text'),nBtn=document.getElementById('wn-btn'),
+      waAt=0,noteTimer=null,backShown=false;
+  function showNote(back){
+    note.classList.toggle('back',back);
+    if(back){nTitle.textContent='¿Te quedó sin enviar el mensaje?';nText.innerHTML='Tu mensaje sigue listo. Escríbenos y te respondemos en menos de 30 minutos.';}
+    else{nTitle.textContent='Abrimos WhatsApp con tu mensaje listo';nText.innerHTML='Solo falta pulsar <strong>Enviar ➤</strong>. Te respondemos en menos de 30 minutos.';}
+    note.classList.add('on');clearTimeout(noteTimer);
+    noteTimer=setTimeout(function(){note.classList.remove('on');},back?15000:7000);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href*="wa.me"]');if(!a)return;
+    // medicion.js añade "(Los encontré en Google)" al mensaje durante este mismo clic: se copia después.
+    setTimeout(function(){if(a!==nBtn)nBtn.href=a.href;},0);
+    waAt=Date.now();backShown=false;showNote(false);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible'||!waAt||backShown)return;
+    var s=(Date.now()-waAt)/1000;
+    // Volvió pronto (entre 3 s y 10 min): probablemente no llegó a enviar el mensaje.
+    if(s>3&&s<600){backShown=true;showNote(true);ev('pf_wa_volvio',{segundos:Math.round(s)});}
+  });
+  document.getElementById('wn-x').addEventListener('click',function(){note.classList.remove('on');});
+
+  // Aviso de cookies
   var KEY='rs_cookie_consent',banner=document.getElementById('cookie-banner');
   try{if(localStorage.getItem(KEY)!=='accepted')banner.style.display='flex';}catch(e){banner.style.display='flex';}
   document.getElementById('cookie-accept').addEventListener('click',function(){try{localStorage.setItem(KEY,'accepted');}catch(e){}banner.style.display='none';});
